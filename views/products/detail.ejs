@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title><%= product.name %> - SonarCloud Demo</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <nav>
+    <div class="nav-brand">🔍 SonarCloud Demo</div>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/products">Products</a>
+    </div>
+  </nav>
+  <main>
+    <h2><%= product.name %></h2>
+    <p><%= product.description %></p>
+    <strong>Price: $<%= product.price %></strong>
+
+    <hr>
+    <div class="vuln-note">
+      <strong>Stored XSS Demo:</strong> Ingresa <code>&lt;script&gt;alert('XSS Stored!')&lt;/script&gt;</code> en el comentario
+    </div>
+
+    <h3>Comments</h3>
+    <% comments.forEach(c => { %>
+      <div class="comment">
+        <strong><%= c.username %>:</strong>
+        <!-- [VULN] Stored XSS: el contenido no está escapado -->
+        <span><%- c.content %></span>
+      </div>
+    <% }) %>
+
+    <h3>Add Comment</h3>
+    <form method="POST" action="/products/comment">
+      <input type="hidden" name="productId" value="<%= product.id %>">
+      <label>Username</label>
+      <input type="text" name="username" required>
+      <label>Comment</label>
+      <textarea name="content" rows="3" required></textarea>
+      <button type="submit">Submit</button>
+    </form>
+  </main>
+</body>
+</html>

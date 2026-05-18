@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Search - SonarCloud Demo</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <nav>
+    <div class="nav-brand">🔍 SonarCloud Demo</div>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/products">Products</a>
+    </div>
+  </nav>
+  <main>
+    <h2>Search Products</h2>
+    <div class="vuln-note">
+      <strong>SQLi Payloads:</strong><br>
+      <code>' OR '1'='1</code> — Retorna todos los registros<br>
+      <code>' UNION SELECT id,username,password,email,role FROM users--</code> — Data exfiltration
+    </div>
+    <form method="GET" action="/products/search">
+      <input type="text" name="q" value="<%= term %>" placeholder="Buscar producto...">
+      <button type="submit">Buscar</button>
+    </form>
+    <% if (products.length > 0) { %>
+      <table>
+        <tr><th>ID</th><th>Name</th><th>Description</th><th>Price</th><th>Stock</th></tr>
+        <% products.forEach(p => { %>
+          <tr>
+            <td><%= p.id %></td>
+            <td><%= p.name %></td>
+            <td><%= p.description %></td>
+            <td><%= p.price %></td>
+            <td><%= p.stock %></td>
+          </tr>
+        <% }) %>
+      </table>
+    <% } else { %>
+      <p>No results found.</p>
+    <% } %>
+  </main>
+</body>
+</html>

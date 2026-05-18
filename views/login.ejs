@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Login - SonarCloud Demo</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <nav>
+    <div class="nav-brand">🔍 SonarCloud Demo</div>
+    <div class="nav-links">
+      <a href="/">Home</a>
+    </div>
+  </nav>
+  <main>
+    <div class="form-container">
+      <h2>Login</h2>
+      <div class="vuln-note">
+        <strong>SQLi Demo:</strong> Username: <code>' OR '1'='1' --</code> | Password: cualquiera
+      </div>
+      <% if (error) { %>
+        <div class="error-msg"><%= error %></div>
+      <% } %>
+      <form method="POST" action="/auth/login">
+        <label>Username</label>
+        <input type="text" name="username" placeholder="admin" required>
+        <label>Password</label>
+        <input type="password" name="password" placeholder="admin" required>
+        <button type="submit">Login</button>
+      </form>
+      <p><a href="/auth/register">¿No tienes cuenta? Regístrate</a></p>
+    </div>
+  </main>
+</body>
+</html>

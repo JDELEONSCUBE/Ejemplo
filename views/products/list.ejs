@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Products - SonarCloud Demo</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <nav>
+    <div class="nav-brand">🔍 SonarCloud Demo</div>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/products/search">Search</a>
+    </div>
+  </nav>
+  <main>
+    <h2>Products</h2>
+    <div class="vuln-note">
+      <strong>SQLi Demo en búsqueda:</strong> <a href="/products/search?q=' OR '1'='1">Ejecutar payload</a>
+    </div>
+    <div class="product-grid">
+      <% products.forEach(p => { %>
+        <div class="product-card">
+          <h3><a href="/products/<%= p.id %>"><%= p.name %></a></h3>
+          <p><%= p.description %></p>
+          <strong>$<%= p.price %></strong>
+        </div>
+      <% }) %>
+    </div>
+  </main>
+</body>
+</html>

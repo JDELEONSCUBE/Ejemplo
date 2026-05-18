@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SonarCloud Demo - Vulnerable App</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <nav>
+    <div class="nav-brand">🔍 SonarCloud Demo</div>
+    <div class="nav-links">
+      <a href="/products">Products</a>
+      <a href="/files">Files</a>
+      <% if (user) { %>
+        <a href="/users/<%= user.id %>">Profile</a>
+        <a href="/auth/logout">Logout (<%= user.username %>)</a>
+      <% } else { %>
+        <a href="/auth/login">Login</a>
+        <a href="/auth/register">Register</a>
+      <% } %>
+    </div>
+  </nav>
+
+  <main>
+    <div class="hero">
+      <h1>Vulnerable Demo App</h1>
+      <p>Esta aplicación contiene vulnerabilidades <strong>intencionales</strong> del OWASP Top 10 para demostrar el escaneo de SonarCloud.</p>
+      <div class="warning-banner">
+        ⚠️ SOLO PARA DEMO — No usar en producción
+      </div>
+    </div>
+
+    <div class="vuln-grid">
+      <div class="vuln-card critical">
+        <h3>A01 - Broken Access Control</h3>
+        <p>IDOR, Mass Assignment, Admin bypass con token</p>
+        <a href="/admin/dashboard?token=admin123" class="btn">Ver Demo →</a>
+      </div>
+      <div class="vuln-card critical">
+        <h3>A02 - Cryptographic Failures</h3>
+        <p>MD5 para contraseñas, datos sensibles expuestos</p>
+        <a href="/users/1" class="btn">Ver Demo →</a>
+      </div>
+      <div class="vuln-card critical">
+        <h3>A03 - Injection (SQLi & XSS)</h3>
+        <p>SQL sin parametrizar, XSS reflejado y almacenado</p>
+        <a href="/products/search?q=test" class="btn">Ver Demo →</a>
+      </div>
+      <div class="vuln-card high">
+        <h3>A04 - Insecure Design</h3>
+        <p>Upload sin restricciones, sin límite de tamaño</p>
+        <a href="/files" class="btn">Ver Demo →</a>
+      </div>
+      <div class="vuln-card high">
+        <h3>A05 - Security Misconfiguration</h3>
+        <p>Debug endpoint expuesto, cookies inseguras</p>
+        <a href="/admin/debug" class="btn">Ver Demo →</a>
+      </div>
+      <div class="vuln-card critical">
+        <h3>A08 - Code Integrity Failure</h3>
+        <p>Remote Code Execution via eval()</p>
+        <a href="/admin/dashboard?token=admin123" class="btn">Ver Demo →</a>
+      </div>
+      <div class="vuln-card high">
+        <h3>A01 - Path Traversal</h3>
+        <p>Lectura de archivos del sistema sin validación</p>
+        <a href="/files/read?name=../../server.js" class="btn">Ver Demo →</a>
+      </div>
+      <div class="vuln-card high">
+        <h3>A03 - Command Injection</h3>
+        <p>Ejecución de comandos del SO desde la app</p>
+        <a href="/ping?host=localhost" class="btn">Ver Demo →</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

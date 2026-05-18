@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard - SonarCloud Demo</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <nav>
+    <div class="nav-brand">🔍 SonarCloud Demo — ADMIN</div>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/admin/debug">Debug Info</a>
+    </div>
+  </nav>
+  <main>
+    <div class="warning-banner">⚠️ Acceso con token predecible: ?token=admin123</div>
+
+    <h2>Admin Dashboard</h2>
+
+    <div class="vuln-note">
+      <strong>RCE Demo via eval():</strong> Ejecuta código JS del lado del servidor
+    </div>
+    <div class="eval-panel">
+      <h3>Server-Side Code Execution</h3>
+      <form id="evalForm">
+        <textarea id="code" rows="3" placeholder="process.env&#10;require('os').hostname()&#10;require('fs').readdirSync('.')"></textarea>
+        <button type="submit">Execute</button>
+      </form>
+      <pre id="evalResult"></pre>
+      <script>
+        document.getElementById('evalForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const code = document.getElementById('code').value;
+          const res = await fetch('/admin/eval', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ code })
+          });
+          const data = await res.json();
+          document.getElementById('evalResult').textContent = JSON.stringify(data, null, 2);
+        });
+      </script>
+    </div>
+
+    <h3>All Users (with sensitive data)</h3>
+    <table>
+      <tr><th>ID</th><th>Username</th><th>Email</th><th>Role</th><th>Password Hash</th><th>Credit Card</th><th>SSN</th></tr>
+      <% users.forEach(u => { %>
+        <tr>
+          <td><%= u.id %></td>
+          <td><%= u.username %></td>
+          <td><%= u.email %></td>
+          <td><%= u.role %></td>
+          <td><code><%= u.password %></code></td>
+          <td><%= u.credit_card %></td>
+          <td><%= u.ssn %></td>
+        </tr>
+      <% }) %>
+    </table>
+
+    <h3>All Orders</h3>
+    <table>
+      <tr><th>ID</th><th>User</th><th>Product</th><th>Total</th><th>Status</th></tr>
+      <% orders.forEach(o => { %>
+        <tr>
+          <td><%= o.id %></td>
+          <td><%= o.user_id %></td>
+          <td><%= o.product_id %></td>
+          <td>$<%= o.total %></td>
+          <td><%= o.status %></td>
+        </tr>
+      <% }) %>
+    </table>
+  </main>
+</body>
+</html>
